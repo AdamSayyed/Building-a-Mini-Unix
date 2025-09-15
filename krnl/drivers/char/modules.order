@@ -1,0 +1,5 @@
+drivers/char/virtio_console.ko
+drivers/char/lp.ko
+drivers/char/hw_random/rng-core.ko
+drivers/char/hw_random/virtio-rng.ko
+drivers/char/ppdev.ko

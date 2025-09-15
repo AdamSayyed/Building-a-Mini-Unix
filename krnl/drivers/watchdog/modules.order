@@ -1,0 +1,4 @@
+drivers/watchdog/watchdog.ko
+drivers/watchdog/pretimeout_panic.ko
+drivers/watchdog/iTCO_wdt.ko
+drivers/watchdog/iTCO_vendor_support.ko

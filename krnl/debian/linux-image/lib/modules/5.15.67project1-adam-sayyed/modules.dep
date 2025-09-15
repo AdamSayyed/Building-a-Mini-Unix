@@ -1,0 +1,103 @@
+kernel/arch/x86/events/rapl.ko:
+kernel/arch/x86/kernel/msr.ko:
+kernel/arch/x86/crypto/aesni-intel.ko: kernel/lib/crypto/libaes.ko kernel/crypto/crypto_simd.ko kernel/crypto/cryptd.ko
+kernel/arch/x86/crypto/ghash-clmulni-intel.ko: kernel/crypto/cryptd.ko
+kernel/arch/x86/crypto/crc32c-intel.ko:
+kernel/arch/x86/crypto/crc32-pclmul.ko:
+kernel/arch/x86/crypto/crct10dif-pclmul.ko: kernel/crypto/crct10dif_common.ko
+kernel/kernel/configs.ko:
+kernel/fs/mbcache.ko:
+kernel/fs/configfs/configfs.ko:
+kernel/fs/ext4/ext4.ko: kernel/lib/crc16.ko kernel/fs/mbcache.ko kernel/fs/jbd2/jbd2.ko
+kernel/fs/jbd2/jbd2.ko:
+kernel/fs/autofs/autofs4.ko:
+kernel/fs/fuse/fuse.ko:
+kernel/crypto/cryptd.ko:
+kernel/crypto/crct10dif_common.ko:
+kernel/crypto/crct10dif_generic.ko: kernel/crypto/crct10dif_common.ko
+kernel/crypto/crypto_simd.ko: kernel/crypto/cryptd.ko
+kernel/block/t10-pi.ko: kernel/lib/crc-t10dif.ko kernel/crypto/crct10dif_common.ko
+kernel/drivers/acpi/button.ko:
+kernel/drivers/virtio/virtio.ko:
+kernel/drivers/virtio/virtio_ring.ko:
+kernel/drivers/virtio/virtio_pci_modern_dev.ko:
+kernel/drivers/virtio/virtio_pci.ko: kernel/drivers/virtio/virtio.ko kernel/drivers/virtio/virtio_pci_modern_dev.ko kernel/drivers/virtio/virtio_ring.ko
+kernel/drivers/xen/xen-privcmd.ko:
+kernel/drivers/char/virtio_console.ko: kernel/drivers/virtio/virtio.ko kernel/drivers/virtio/virtio_ring.ko
+kernel/drivers/char/lp.ko: kernel/drivers/parport/parport.ko
+kernel/drivers/char/hw_random/rng-core.ko:
+kernel/drivers/char/hw_random/virtio-rng.ko: kernel/drivers/char/hw_random/rng-core.ko kernel/drivers/virtio/virtio.ko kernel/drivers/virtio/virtio_ring.ko
+kernel/drivers/char/ppdev.ko: kernel/drivers/parport/parport.ko
+kernel/drivers/gpu/drm/drm_vram_helper.ko: kernel/drivers/gpu/drm/drm_kms_helper.ko kernel/drivers/media/cec/core/cec.ko kernel/drivers/gpu/drm/drm_ttm_helper.ko kernel/drivers/gpu/drm/ttm/ttm.ko kernel/drivers/gpu/drm/drm.ko
+kernel/drivers/gpu/drm/drm_ttm_helper.ko: kernel/drivers/gpu/drm/ttm/ttm.ko kernel/drivers/gpu/drm/drm.ko
+kernel/drivers/gpu/drm/drm_kms_helper.ko: kernel/drivers/media/cec/core/cec.ko kernel/drivers/gpu/drm/drm.ko
+kernel/drivers/gpu/drm/drm.ko:
+kernel/drivers/gpu/drm/ttm/ttm.ko: kernel/drivers/gpu/drm/drm.ko
+kernel/drivers/gpu/drm/ast/ast.ko: kernel/drivers/i2c/algos/i2c-algo-bit.ko kernel/drivers/gpu/drm/drm_vram_helper.ko kernel/drivers/gpu/drm/drm_kms_helper.ko kernel/drivers/media/cec/core/cec.ko kernel/drivers/gpu/drm/drm_ttm_helper.ko kernel/drivers/gpu/drm/ttm/ttm.ko kernel/drivers/gpu/drm/drm.ko
+kernel/drivers/base/regmap/regmap-spi.ko:
+kernel/drivers/mfd/lpc_ich.ko:
+kernel/drivers/mfd/intel_pmc_bxt.ko:
+kernel/drivers/scsi/scsi_mod.ko: kernel/drivers/scsi/scsi_common.ko
+kernel/drivers/scsi/scsi_common.ko:
+kernel/drivers/scsi/sd_mod.ko: kernel/block/t10-pi.ko kernel/lib/crc-t10dif.ko kernel/drivers/scsi/scsi_mod.ko kernel/drivers/scsi/scsi_common.ko kernel/crypto/crct10dif_common.ko
+kernel/drivers/scsi/sr_mod.ko: kernel/drivers/cdrom/cdrom.ko kernel/drivers/scsi/scsi_mod.ko kernel/drivers/scsi/scsi_common.ko
+kernel/drivers/scsi/sg.ko: kernel/drivers/scsi/scsi_mod.ko kernel/drivers/scsi/scsi_common.ko
+kernel/drivers/net/ethernet/intel/e1000/e1000.ko:
+kernel/drivers/cdrom/cdrom.ko:
+kernel/drivers/usb/host/ehci-hcd.ko: kernel/drivers/usb/core/usbcore.ko kernel/drivers/usb/common/usb-common.ko
+kernel/drivers/usb/host/ehci-pci.ko: kernel/drivers/usb/host/ehci-hcd.ko kernel/drivers/usb/core/usbcore.ko kernel/drivers/usb/common/usb-common.ko
+kernel/drivers/usb/host/uhci-hcd.ko: kernel/drivers/usb/core/usbcore.ko kernel/drivers/usb/common/usb-common.ko
+kernel/drivers/usb/host/xhci-hcd.ko: kernel/drivers/usb/core/usbcore.ko kernel/drivers/usb/common/usb-common.ko
+kernel/drivers/usb/host/xhci-pci.ko: kernel/drivers/usb/host/xhci-hcd.ko kernel/drivers/usb/core/usbcore.ko kernel/drivers/usb/common/usb-common.ko
+kernel/drivers/usb/common/usb-common.ko:
+kernel/drivers/usb/core/usbcore.ko: kernel/drivers/usb/common/usb-common.ko
+kernel/drivers/input/misc/pcspkr.ko:
+kernel/drivers/input/misc/uinput.ko:
+kernel/drivers/input/joydev.ko:
+kernel/drivers/input/evdev.ko:
+kernel/drivers/i2c/algos/i2c-algo-bit.ko:
+kernel/drivers/i2c/busses/i2c-i801.ko: kernel/drivers/i2c/i2c-smbus.ko
+kernel/drivers/i2c/i2c-smbus.ko:
+kernel/drivers/media/cec/core/cec.ko:
+kernel/drivers/watchdog/watchdog.ko:
+kernel/drivers/watchdog/pretimeout_panic.ko: kernel/drivers/watchdog/watchdog.ko
+kernel/drivers/watchdog/iTCO_wdt.ko: kernel/drivers/mfd/intel_pmc_bxt.ko kernel/drivers/watchdog/iTCO_vendor_support.ko kernel/drivers/watchdog/watchdog.ko
+kernel/drivers/watchdog/iTCO_vendor_support.ko:
+kernel/drivers/leds/trigger/ledtrig-audio.ko:
+kernel/drivers/firmware/qemu_fw_cfg.ko:
+kernel/drivers/platform/x86/intel/pmc/intel_pmc_core.ko:
+kernel/drivers/platform/x86/intel/pmc/intel_pmc_core_pltdrv.ko:
+kernel/drivers/powercap/intel_rapl_common.ko:
+kernel/drivers/powercap/intel_rapl_msr.ko: kernel/drivers/powercap/intel_rapl_common.ko
+kernel/drivers/parport/parport.ko:
+kernel/drivers/parport/parport_pc.ko: kernel/drivers/parport/parport.ko
+kernel/drivers/ata/libata.ko: kernel/drivers/scsi/scsi_mod.ko kernel/drivers/scsi/scsi_common.ko
+kernel/drivers/ata/ahci.ko: kernel/drivers/ata/libahci.ko kernel/drivers/ata/libata.ko kernel/drivers/scsi/scsi_mod.ko kernel/drivers/scsi/scsi_common.ko
+kernel/drivers/ata/libahci.ko: kernel/drivers/ata/libata.ko kernel/drivers/scsi/scsi_mod.ko kernel/drivers/scsi/scsi_common.ko
+kernel/drivers/ata/acard-ahci.ko: kernel/drivers/ata/libahci.ko kernel/drivers/ata/libata.ko kernel/drivers/scsi/scsi_mod.ko kernel/drivers/scsi/scsi_common.ko
+kernel/drivers/hid/hid.ko:
+kernel/drivers/hid/hid-generic.ko: kernel/drivers/hid/hid.ko
+kernel/drivers/hid/usbhid/usbhid.ko: kernel/drivers/hid/hid.ko kernel/drivers/usb/core/usbcore.ko kernel/drivers/usb/common/usb-common.ko
+kernel/drivers/soundwire/soundwire-bus.ko:
+kernel/drivers/soundwire/soundwire-generic-allocation.ko: kernel/drivers/soundwire/soundwire-bus.ko
+kernel/drivers/soundwire/soundwire-cadence.ko: kernel/drivers/soundwire/soundwire-bus.ko
+kernel/drivers/soundwire/soundwire-intel.ko: kernel/drivers/soundwire/soundwire-generic-allocation.ko kernel/sound/soc/snd-soc-core.ko kernel/sound/core/snd-pcm.ko kernel/sound/core/snd-timer.ko kernel/sound/core/snd.ko kernel/sound/soundcore.ko kernel/drivers/soundwire/soundwire-cadence.ko kernel/drivers/soundwire/soundwire-bus.ko
+kernel/sound/soundcore.ko:
+kernel/sound/core/snd.ko: kernel/sound/soundcore.ko
+kernel/sound/core/snd-hwdep.ko: kernel/sound/core/snd.ko kernel/sound/soundcore.ko
+kernel/sound/core/snd-timer.ko: kernel/sound/core/snd.ko kernel/sound/soundcore.ko
+kernel/sound/core/snd-pcm.ko: kernel/sound/core/snd-timer.ko kernel/sound/core/snd.ko kernel/sound/soundcore.ko
+kernel/sound/pci/hda/snd-hda-codec.ko: kernel/sound/core/snd-hwdep.ko kernel/sound/hda/snd-hda-core.ko kernel/sound/core/snd-pcm.ko kernel/sound/core/snd-timer.ko kernel/sound/core/snd.ko kernel/sound/soundcore.ko
+kernel/sound/pci/hda/snd-hda-codec-generic.ko: kernel/sound/pci/hda/snd-hda-codec.ko kernel/sound/core/snd-hwdep.ko kernel/sound/hda/snd-hda-core.ko kernel/sound/core/snd-pcm.ko kernel/sound/core/snd-timer.ko kernel/sound/core/snd.ko kernel/sound/soundcore.ko
+kernel/sound/pci/hda/snd-hda-intel.ko: kernel/sound/hda/snd-intel-dspcfg.ko kernel/sound/pci/hda/snd-hda-codec.ko kernel/sound/core/snd-hwdep.ko kernel/sound/hda/snd-hda-core.ko kernel/sound/core/snd-pcm.ko kernel/sound/core/snd-timer.ko kernel/sound/core/snd.ko kernel/sound/soundcore.ko
+kernel/sound/soc/snd-soc-core.ko: kernel/sound/core/snd-pcm.ko kernel/sound/core/snd-timer.ko kernel/sound/core/snd.ko kernel/sound/soundcore.ko
+kernel/sound/hda/snd-hda-core.ko: kernel/sound/core/snd-pcm.ko kernel/sound/core/snd-timer.ko kernel/sound/core/snd.ko kernel/sound/soundcore.ko
+kernel/sound/hda/snd-intel-dspcfg.ko:
+kernel/sound/hda/snd-intel-sdw-acpi.ko:
+kernel/net/netfilter/x_tables.ko:
+kernel/net/netfilter/xt_tcpudp.ko: kernel/net/netfilter/x_tables.ko
+kernel/net/ipv4/netfilter/ip_tables.ko: kernel/net/netfilter/x_tables.ko
+kernel/net/rfkill/rfkill.ko:
+kernel/lib/crypto/libaes.ko:
+kernel/lib/crc16.ko:
+kernel/lib/crc-t10dif.ko: kernel/crypto/crct10dif_common.ko

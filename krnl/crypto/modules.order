@@ -1,0 +1,4 @@
+crypto/cryptd.ko
+crypto/crct10dif_common.ko
+crypto/crct10dif_generic.ko
+crypto/crypto_simd.ko

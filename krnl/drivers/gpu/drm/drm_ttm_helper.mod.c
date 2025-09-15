@@ -1,0 +1,44 @@
+#include <linux/module.h>
+#define INCLUDE_VERMAGIC
+#include <linux/build-salt.h>
+#include <linux/elfnote-lto.h>
+#include <linux/vermagic.h>
+#include <linux/compiler.h>
+
+BUILD_SALT;
+BUILD_LTO_INFO;
+
+MODULE_INFO(vermagic, VERMAGIC_STRING);
+MODULE_INFO(name, KBUILD_MODNAME);
+
+__visible struct module __this_module
+__section(".gnu.linkonce.this_module") = {
+	.name = KBUILD_MODNAME,
+	.arch = MODULE_ARCH_INIT,
+};
+
+MODULE_INFO(intree, "Y");
+
+#ifdef CONFIG_RETPOLINE
+MODULE_INFO(retpoline, "Y");
+#endif
+
+static const struct modversion_info ____versions[]
+__used __section("__versions") = {
+	{ 0xe28fa882, "module_layout" },
+	{ 0x9a405173, "ttm_bo_vmap" },
+	{ 0xba4eb693, "ttm_bo_mmap_obj" },
+	{ 0x28779e52, "drm_printf" },
+	{ 0x5b8239ca, "__x86_return_thunk" },
+	{ 0x5bc99b3, "ww_mutex_lock" },
+	{ 0x32a0cc37, "drm_print_bits" },
+	{ 0xd680a377, "drm_gem_object_free" },
+	{ 0x43ef0274, "ttm_bo_vunmap" },
+	{ 0x296695f, "refcount_warn_saturate" },
+	{ 0xa0fc878b, "drm_gem_object_lookup" },
+	{ 0xbdfb6dbb, "__fentry__" },
+	{ 0xc3696ab4, "ww_mutex_unlock" },
+};
+
+MODULE_INFO(depends, "ttm,drm");
+

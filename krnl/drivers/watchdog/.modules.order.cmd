@@ -1,0 +1,1 @@
+cmd_drivers/watchdog/modules.order := {   echo drivers/watchdog/watchdog.ko;   echo drivers/watchdog/pretimeout_panic.ko;   echo drivers/watchdog/iTCO_wdt.ko;   echo drivers/watchdog/iTCO_vendor_support.ko; :; } | awk '!x[$$0]++' - > drivers/watchdog/modules.order

@@ -1,0 +1,64 @@
+!<thin>
+//                                              394       `
+init.o/
+init_64.o/
+fault.o/
+ioremap.o/
+extable.o/
+mmap.o/
+pgtable.o/
+physaddr.o/
+setup_nx.o/
+tlb.o/
+cpu_entry_area.o/
+maccess.o/
+pat/set_memory.o/
+pat/memtype.o/
+pat/memtype_interval.o/
+hugetlbpage.o/
+dump_pagetables.o/
+kmmio.o/
+pf_in.o/
+mmio-mod.o/
+numa.o/
+numa_64.o/
+amdtopology.o/
+srat.o/
+numa_emulation.o/
+pkeys.o/
+kaslr.o/
+pti.o/
+mem_encrypt.o/
+mem_encrypt_identity.o/
+mem_encrypt_boot.o/
+/0              0           0     0     644     39976     `
+/8              0           0     0     644     67608     `
+/19             0           0     0     644     49784     `
+/28             0           0     0     644     32456     `
+/39             0           0     0     644     10656     `
+/50             0           0     0     644     7408      `
+/58             0           0     0     644     26968     `
+/69             0           0     0     644     3432      `
+/81             0           0     0     644     4256      `
+/93             0           0     0     644     39864     `
+/100            0           0     0     644     64280     `
+/118            0           0     0     644     2000      `
+/129            0           0     0     644     78256     `
+/147            0           0     0     644     40776     `
+/162            0           0     0     644     10344     `
+/186            0           0     0     644     6728      `
+/201            0           0     0     644     16968     `
+/220            0           0     0     644     23176     `
+/229            0           0     0     644     9304      `
+/238            0           0     0     644     23808     `
+/250            0           0     0     644     137128    `
+/258            0           0     0     644     1776      `
+/269            0           0     0     644     5768      `
+/284            0           0     0     644     5960      `
+/292            0           0     0     644     113392    `
+/310            0           0     0     644     9776      `
+/319            0           0     0     644     6400      `
+/328            0           0     0     644     19144     `
+/335            0           0     0     644     21688     `
+/350            0           0     0     644     4202456   `
+/374            0           0     0     644     1984      `

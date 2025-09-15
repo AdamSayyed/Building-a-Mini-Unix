@@ -1,0 +1,12 @@
+Package: linux-image-5.15.67project1-adam-sayyed
+Source: linux-upstream
+Version: 5.15.67project1-adam-sayyed-1
+Architecture: amd64
+Maintainer: root <root@421host>
+Installed-Size: 24615
+Section: kernel
+Priority: optional
+Homepage: https://www.kernel.org/
+Description: Linux kernel, version 5.15.67project1-adam-sayyed
+ This package contains the Linux kernel, modules and corresponding other
+ files, version: 5.15.67project1-adam-sayyed.

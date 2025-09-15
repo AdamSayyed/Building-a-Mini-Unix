@@ -1,0 +1,1 @@
+cmd_drivers/watchdog/watchdog.ko := ld -r -m elf_x86_64 -z noexecstack --build-id=sha1  -T scripts/module.lds -o drivers/watchdog/watchdog.ko drivers/watchdog/watchdog.o drivers/watchdog/watchdog.mod.o;  true

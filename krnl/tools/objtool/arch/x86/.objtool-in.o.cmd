@@ -1,0 +1,1 @@
+cmd_/usr/src/proj1/krnl/tools/objtool/arch/x86/objtool-in.o :=  ld -r -o /usr/src/proj1/krnl/tools/objtool/arch/x86/objtool-in.o  /usr/src/proj1/krnl/tools/objtool/arch/x86/special.o /usr/src/proj1/krnl/tools/objtool/arch/x86/decode.o

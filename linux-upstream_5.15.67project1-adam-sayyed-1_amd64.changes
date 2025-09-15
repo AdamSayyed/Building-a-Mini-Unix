@@ -1,0 +1,33 @@
+Format: 1.8
+Date: Mon, 15 Sep 2025 11:01:13 -0400
+Source: linux-upstream
+Binary: linux-headers-5.15.67project1-adam-sayyed linux-image-5.15.67project1-adam-sayyed linux-libc-dev
+Architecture: amd64
+Version: 5.15.67project1-adam-sayyed-1
+Distribution: bullseye
+Urgency: low
+Maintainer: root <root@421host>
+Changed-By: root <root@421host>
+Description:
+ linux-headers-5.15.67project1-adam-sayyed - Linux kernel headers for 5.15.67project1-adam-sayyed on amd64
+ linux-image-5.15.67project1-adam-sayyed - Linux kernel, version 5.15.67project1-adam-sayyed
+ linux-libc-dev - Linux support headers for userspace development
+Changes:
+ linux-upstream (5.15.67project1-adam-sayyed-1) bullseye; urgency=low
+ .
+   * Custom built Linux kernel.
+Checksums-Sha1:
+ f1591dad62aa7f222ddcb6e0f99a506c18b9470e 8046500 linux-headers-5.15.67project1-adam-sayyed_5.15.67project1-adam-sayyed-1_amd64.deb
+ b64a3b0cd1782d6d7945a7cafb3b01ca1e611396 9101016 linux-image-5.15.67project1-adam-sayyed_5.15.67project1-adam-sayyed-1_amd64.deb
+ 3d9dffcfb2e2593a705cdf742ea4932140dbc079 1200072 linux-libc-dev_5.15.67project1-adam-sayyed-1_amd64.deb
+ a700b7545adc5bd303508d85e6e64bc972807bc7 5594 linux-upstream_5.15.67project1-adam-sayyed-1_amd64.buildinfo
+Checksums-Sha256:
+ e69062edee1bd3070745895f65126899dde761230139cd4f21730bece08a83d3 8046500 linux-headers-5.15.67project1-adam-sayyed_5.15.67project1-adam-sayyed-1_amd64.deb
+ a29f99d70002fd72b4561b609ef1d0760347f165fc5924a87dc170ada4635683 9101016 linux-image-5.15.67project1-adam-sayyed_5.15.67project1-adam-sayyed-1_amd64.deb
+ e8ca12d19f446c4fa135b7f3e46691c3dc003563a8bd663f80836c062abba279 1200072 linux-libc-dev_5.15.67project1-adam-sayyed-1_amd64.deb
+ 3bb110f823b3190c9a4f8a32e9f4c791e4c462cdf78e43d01b7d3c0acb09eb2a 5594 linux-upstream_5.15.67project1-adam-sayyed-1_amd64.buildinfo
+Files:
+ 0671833a26a0e309cc03e1c1dccbdf32 8046500 kernel optional linux-headers-5.15.67project1-adam-sayyed_5.15.67project1-adam-sayyed-1_amd64.deb
+ 3593ad9745828357ebbe41394cc3c5ba 9101016 kernel optional linux-image-5.15.67project1-adam-sayyed_5.15.67project1-adam-sayyed-1_amd64.deb
+ 96cb5bbb81b0d60eb6265ee924352949 1200072 devel optional linux-libc-dev_5.15.67project1-adam-sayyed-1_amd64.deb
+ 93c9d2bf917dbe5e731ab90c57c6f220 5594 kernel optional linux-upstream_5.15.67project1-adam-sayyed-1_amd64.buildinfo

@@ -1,0 +1,5 @@
+linux-upstream (5.15.67project1-adam-sayyed-1) bullseye; urgency=low
+
+  * Custom built Linux kernel.
+
+ -- root <root@421host>  Mon, 15 Sep 2025 11:01:13 -0400
