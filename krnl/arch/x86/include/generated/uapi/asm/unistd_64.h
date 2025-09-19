@@ -361,9 +361,10 @@
 #define __NR_landlock_restrict_self 446
 #define __NR_memfd_secret 447
 #define __NR_process_mrelease 448
+#define __NR_hello 548
 
 #ifdef __KERNEL__
-#define __NR_syscalls 449
+#define __NR_syscalls 549
 #endif
 
 #endif /* _UAPI_ASM_UNISTD_64_H */
