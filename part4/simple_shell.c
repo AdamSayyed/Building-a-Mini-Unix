@@ -27,10 +27,11 @@ get_user_command()
 parse_command()
 execute_command()
 */
-
-void user_prompt_loop();
 char* get_user_command();
+void execute_command();
+void user_prompt_loop();
 char** parse_command(char* input);
+void handle_proc_command(char* path);
 
 int main(int argc, char** argv) {
   /*
@@ -156,8 +157,6 @@ exit, then exit 0 or exit with the user given value.
   //     ENTER YOUR CODE HERE
   //     */
 // }
- 
-
 
 
 void user_prompt_loop() {
@@ -221,15 +220,29 @@ void user_prompt_loop() {
       }
     }
 
-    
+    if (args != NULL) {
+
+      // check if the first arg is /proc/
+      if (strncmp(args[0], "/proc/", 6) == 0) {
+
+        handle_proc_command(args[0]);
+
+      } else {
+
+        // otherwise execute the other command
+        execute_command(args);
+      }
+
+      // Free each argument string
+      for (int i = 0; args[i] != NULL; i++) {
+        free(args[i]);
+      }
+      free(args);  // free the array of pointers
+    }
 
     free(input);
   }
 }
-
-
-
-
 
 /*
 parse_command():
@@ -241,7 +254,6 @@ Example:
     user input: "echo     hello                     world  "
     parsed output: ["echo", "hello", "world", NULL]
 */
- 
 
 char** parse_command(char* input) {
 
@@ -264,10 +276,18 @@ char** parse_command(char* input) {
     }
 
     if (*curr == '\0') {
+
       if (args){
+
         args[argc] = NULL;  // NULL-terminate
+
+
       }
+      
+      
       return args;
+
+
     }
 
     // find token boundary
@@ -278,9 +298,12 @@ char** parse_command(char* input) {
 
     // reach the last token
     if (end_token == -1) {
+
       // Wrap quotes around curr before calling unescape
+
       //store the length of the whole input 
       size_t len = strlen(curr);
+
       //increase space for quotes
       char* quoted = malloc(len + 3);  // +2 for quotes, +1 for '\0'
       quoted[0] = '"';
@@ -324,13 +347,40 @@ char** parse_command(char* input) {
       argc++;
     }
   }
-  if (args){
-     args[argc] = NULL;
-  }  
-  return args;
-}
 
+  if (args){
+
+     args[argc] = NULL;
+
+
+  }  
+
+
+  return args;
+
+
+}
  
+
+
+
+void handle_proc_command(char* path) {
+
+  FILE* fp = fopen(path, "r");
+
+
+  char* input = NULL;
+  size_t len = 0;
+  ssize_t charactersread;
+
+  // print out the file
+  while ((charactersread = getline(&input, &len, fp)) != -1) {
+    printf("%s", input);
+  }
+
+  free(input);
+  fclose(fp);
+}
 
 
 /*
@@ -339,4 +389,25 @@ Execute the parsed command if the commands are neither /proc nor exit;
 fork a process and execute the parsed command inside the child process
 */
 
- 
+
+
+void execute_command(char** args) {
+
+  // check if there are args 
+  if (args == NULL || args[0] == NULL) {
+    return;  // nothing to run
+  }
+
+
+  //create a fork for the executing the parsed command
+  pid_t pid = fork();
+  if (pid == 0) {
+    // execute the input 
+    int execute_val = execvp(args[0], args);
+    
+  } else if (pid > 0) {
+    // Parent process 
+    int status;
+    waitpid(pid, &status, 0);
+  } 
+} 
