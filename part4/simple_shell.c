@@ -161,21 +161,72 @@ exit, then exit 0 or exit with the user given value.
 
 
 void user_prompt_loop() {
-  // infinite loop until the user call exit
+  // infinite loop until the user call exit 
+
   while (1) {
-    // store the users input into a char pointer
+
+    //store the users input into a char pointer
     char* input = get_user_command();
 
+    // store the parsed commands into array of pointers
     char** args = parse_command(input);
 
-    for (int i =0 ; args[i] != NULL; i++ ){
+    // check for exit instruction in the input
+    if (strcmp(args[0], "exit") == 0) {
+      int exit_status = 0;
 
-      printf("%s\n", args[i]);
+      int check = 0;
+      // check if there a trailing number after the exit instruction
+      if (args[1] != NULL) {
 
+        // store that number if there is one
+        char* endptr;
+
+        // convert exit_status fron string into long/integer
+        exit_status = strtol(args[1], &endptr, 10);
+
+        // make sure its not some string an actual number
+
+
+        // This check that if there is something after the exit status number its invalid
+        if (*endptr != '\0') { 
+
+          fprintf(stderr, "Invalid exit argument: %s\n", args[1]);
+          check = 1;
+
+    
+        }
+
+        printf("[EXIT] Status: %d.\n", exit_status);
+
+      } else {
+
+         printf("[EXIT][OK] Goodbye.\n");
+
+
+      } 
+      
+     
+      for (int i = 0; args[i] != NULL; i++) {
+        free(args[i]);
+
+      }
+      free(args);
+
+
+      free(input);
+
+      if(check == 0){
+          exit(exit_status);
+      }
     }
-    // store the parsed commands into array of pointers
+
+    
+
+    free(input);
   }
 }
+
 
 
 
