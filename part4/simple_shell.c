@@ -28,6 +28,8 @@ parse_command()
 execute_command()
 */
 
+void user_prompt_loop();
+char* get_user_command();
 
 int main(int argc, char** argv) {
   /*
@@ -50,7 +52,11 @@ int main(int argc, char** argv) {
     fprintf(stderr, "Error: simple_shell does not accept arguments.\n");
     for (int i = 0; i < argc; i++){
         fprintf(stderr, "%s\n", argv[i]);
+
     }
+
+
+
     return 1;  // exit code 1 means error
   }
 
@@ -58,6 +64,7 @@ int main(int argc, char** argv) {
   // run the user prompt
   fprintf(stderr, "[simple shell]\n");
   
+  user_prompt_loop();
 
   // fprintf(stderr, "Starting simple shell...\n");
   return 0;  // exit code 1 means error
@@ -67,7 +74,16 @@ int main(int argc, char** argv) {
 get_user_command():
 Take input of arbitrary size from the user and return to the user_prompt_loop()
 */
- 
+
+char* get_user_command() {
+  size_t len = 0;
+  // the pointer to store the input
+  char* input = NULL;
+  printf("$> ");
+  // record the amount of character read in
+  getline(&input, &len, stdin);
+  return input;
+}
 
 
 
@@ -140,6 +156,21 @@ exit, then exit 0 or exit with the user given value.
   //     */
 // }
  
+
+
+
+void user_prompt_loop() {
+  // infinite loop until the user call exit
+  while (1) {
+    // store the users input into a char pointer
+    char* input = get_user_command();
+    // store the parsed commands into array of pointers
+  }
+}
+
+
+
+
 /*
 parse_command():
 Take command grabbed from the user and parse appropriately.
