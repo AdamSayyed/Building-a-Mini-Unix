@@ -30,6 +30,7 @@ execute_command()
 
 void user_prompt_loop();
 char* get_user_command();
+char** parse_command(char* input);
 
 int main(int argc, char** argv) {
   /*
@@ -164,6 +165,14 @@ void user_prompt_loop() {
   while (1) {
     // store the users input into a char pointer
     char* input = get_user_command();
+
+    char** args = parse_command(input);
+
+    for (int i =0 ; args[i] != NULL; i++ ){
+
+      printf("%s\n", args[i]);
+
+    }
     // store the parsed commands into array of pointers
   }
 }
@@ -182,6 +191,93 @@ Example:
     parsed output: ["echo", "hello", "world", NULL]
 */
  
+
+char** parse_command(char* input) {
+
+  // if no input return null
+  if (!input){
+    return NULL;
+  } 
+  // create an array of pointers
+  char** args = NULL;
+  // arg counter
+  int argc = 0;
+  // pointer of the input
+  char* curr = input;
+
+  // check if the pointer value is not at the end of the string
+  while (*curr != '\0') {
+    //skip all the spaces 
+    while (*curr && isspace(*curr)) {
+      curr++;
+    }
+
+    if (*curr == '\0') {
+      if (args){
+        args[argc] = NULL;  // NULL-terminate
+      }
+      return args;
+    }
+
+    // find token boundary
+    int end_token = first_unquoted_space(curr);
+
+
+    char* current_token;
+
+    // reach the last token
+    if (end_token == -1) {
+      // Wrap quotes around curr before calling unescape
+      //store the length of the whole input 
+      size_t len = strlen(curr);
+      //increase space for quotes
+      char* quoted = malloc(len + 3);  // +2 for quotes, +1 for '\0'
+      quoted[0] = '"';
+      strcpy(quoted + 1, curr);
+      quoted[len + 1] = '"';  
+      quoted[len + 2] = '\0';
+
+      current_token = unescape(quoted, stderr);
+      free(quoted);
+
+      curr += strlen(curr);  // move to end
+
+    
+    } 
+    
+    else {
+
+      char saved = curr[end_token];
+      curr[end_token] = '\0';
+
+      size_t len = strlen(curr);
+      char* quoted = malloc(len + 3);
+      quoted[0] = '"';
+      strcpy(quoted + 1, curr);
+      quoted[len + 1] = '"';
+      quoted[len + 2] = '\0';
+
+      current_token = unescape(quoted, stderr);
+      free(quoted);
+
+      curr[end_token] = saved;
+      curr += end_token + 1;
+    }
+
+    if (current_token) {
+      //resize the array for the args
+      args = realloc(args, sizeof(char*) * (argc + 2));
+      // place current token in the args array
+      args[argc] = current_token;
+
+      argc++;
+    }
+  }
+  if (args){
+     args[argc] = NULL;
+  }  
+  return args;
+}
 
  
 
