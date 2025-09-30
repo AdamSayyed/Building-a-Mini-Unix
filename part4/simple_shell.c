@@ -1,8 +1,8 @@
 /*
 project: 01
-author:
-email:
-student id:
+author: Adam Sayyed
+email: asayyed2@umbc.edu
+student id: YX18091
 description: a simple linux shell designed to perform basic linux commands
 */
 
@@ -56,8 +56,6 @@ int main(int argc, char** argv) {
         fprintf(stderr, "%s\n", argv[i]);
 
     }
-
-
 
     return 1;  // exit code 1 means error
   }
@@ -185,10 +183,7 @@ void user_prompt_loop() {
 
         // convert exit_status fron string into long/integer
         exit_status = strtol(args[1], &endptr, 10);
-
         // make sure its not some string an actual number
-
-
         // This check that if there is something after the exit status number its invalid
         if (*endptr != '\0') { 
 
@@ -201,11 +196,15 @@ void user_prompt_loop() {
 
         }
 
-       
+      
+      } 
+      
+      else { 
 
-      } else { 
          printf("[EXIT][OK] Goodbye.\n");
       } 
+
+      
       for (int i = 0; args[i] != NULL; i++) {
         free(args[i]);
       }
