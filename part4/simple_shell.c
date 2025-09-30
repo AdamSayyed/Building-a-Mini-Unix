@@ -170,11 +170,13 @@ void user_prompt_loop() {
     // store the parsed commands into array of pointers
     char** args = parse_command(input);
 
+    //flag for check for Invalid exit argument
+    int check = 0;
     // check for exit instruction in the input
     if (strcmp(args[0], "exit") == 0) {
       int exit_status = 0;
 
-      int check = 0;
+      
       // check if there a trailing number after the exit instruction
       if (args[1] != NULL) {
 
@@ -192,54 +194,51 @@ void user_prompt_loop() {
 
           fprintf(stderr, "Invalid exit argument: %s\n", args[1]);
           check = 1;
-
-    
         }
 
-        printf("[EXIT] Status: %d.\n", exit_status);
+        else{
+           printf("[EXIT] Status: %d.\n", exit_status);
 
-      } else {
+        }
 
+       
+
+      } else { 
          printf("[EXIT][OK] Goodbye.\n");
-
-
       } 
-      
-     
       for (int i = 0; args[i] != NULL; i++) {
         free(args[i]);
-
       }
       free(args);
 
-
-      free(input);
-
       if(check == 0){
+         
+          free(input);
           exit(exit_status);
       }
+
+    
     }
 
-    if (args != NULL) {
+    if (args != NULL && check != 1) {
 
+     
       // check if the first arg is /proc/
       if (strncmp(args[0], "/proc/", 6) == 0) {
-
         handle_proc_command(args[0]);
-
-      } else {
-
+      } 
+      else {
         // otherwise execute the other command
         execute_command(args);
-      }
+       
 
+      }
       // Free each argument string
       for (int i = 0; args[i] != NULL; i++) {
         free(args[i]);
       }
       free(args);  // free the array of pointers
     }
-
     free(input);
   }
 }
@@ -276,24 +275,14 @@ char** parse_command(char* input) {
     }
 
     if (*curr == '\0') {
-
       if (args){
-
         args[argc] = NULL;  // NULL-terminate
-
-
       }
-      
-      
       return args;
-
-
     }
 
     // find token boundary
     int end_token = first_unquoted_space(curr);
-
-
     char* current_token;
 
     // reach the last token
@@ -343,22 +332,14 @@ char** parse_command(char* input) {
       args = realloc(args, sizeof(char*) * (argc + 2));
       // place current token in the args array
       args[argc] = current_token;
-
       argc++;
     }
   }
 
   if (args){
-
      args[argc] = NULL;
-
-
   }  
-
-
   return args;
-
-
 }
  
 
@@ -367,8 +348,6 @@ char** parse_command(char* input) {
 void handle_proc_command(char* path) {
 
   FILE* fp = fopen(path, "r");
-
-
   char* input = NULL;
   size_t len = 0;
   ssize_t charactersread;
@@ -404,6 +383,14 @@ void execute_command(char** args) {
   if (pid == 0) {
     // execute the input 
     int execute_val = execvp(args[0], args);
+
+    // if the return value of execvp is -1 then it has failed
+    if (execute_val == -1) {
+    printf("Invalid Command \n");
+
+    // Terminate child process
+    exit(EXIT_FAILURE);
+  }
     
   } else if (pid > 0) {
     // Parent process 
