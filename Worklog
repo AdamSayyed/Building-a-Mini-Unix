@@ -9,3 +9,95 @@ For each working session, describe:
 For full credit, include unique details
 Vague general entries will receive zero or low credit
 -------------------------------------------------------
+
+PLEASE NOTE:
+
+- I was note aware that this was the work log, I assumed that the commit history was the worlog itself that is why I pushed this work log all at once. 
+I still have been documenting my progress consistently with commits and other google docs, so this was not at all done at once but rather incrementally part by part.
+
+Explanation for Sep 29 Commits:
+
+- Please note for the Commits on Sep 29, 2025. It appears as if the the code was pushed back to back all at once, but that is not the case I had to revert to some of the commits, that showed the consistent comitting. 
+Due to debugging and other issues. So on Septemeber 29, 2025, I had already had all the code I wrote previously from the the reverted commits and after fixing the enviroment issues, 
+I then committed in sections to show the consistent progress.
+
+
+Work Log – Sep 19, 2025
+
+Commit: Part 3 (syscall) & Starting of Simple_shell
+
+- Implemented a Linux kernel system call hello to print "Hello World!".
+
+- Created hello.c and Makefile, modified the kernel’s core-y line to include hello_syscall/.
+- Updated syscalls.h, and syscall_64.tbl accordinly as per the document instructions.
+- Learned kernel structure, syscall architecture, and testing in user-space.
+- Built and tested a user-space program calling the new syscall.
+
+
+Work Log – Sep 29, 2025
+
+Commit: Section 1 – No args for shell
+
+- Added validation to reject command-line arguments when starting the shell, printing an error message and exiting if arguments are inputted alongside ./simple_shell.
+- Learned to implement shell constraints.
+
+
+Commit: Section 1 – user_prompt_loop, get_user_command functions
+
+- Built the skeleton/structure of the shell loop with a prompt display, input reading, and command processing.
+- Implemented get_user_command() to read lines of arbitrary length using getline().
+- Learned to structure a continuous prompt loop for the user while handling inputted commands.
+
+
+Commit: Section 1 – parse_command functions
+
+- Implemented parse_command() to split user input into a array of commands using for unescape and first_unquoted_space() functions.
+- Utilized first_unquoted_space() and unescape() functions to correctly tokenize input that has arbitrary length.
+- Learned to parse dynamic strings while handling memory management to prevent leaks.
+
+Commit: Section 1 – Exit function
+- Added the exit command that terminates the shell with optional printed integer status if the user puts one.
+- Check for memory leaks for allocated buffers and waited for any child processes before exiting.
+- Learned to handle input validation and argument parsing for shell commands.
+
+Commit: Proc and Execute function
+- Implemented proc command handling in the shell. The function detects if a command starts with /proc, opens the specified file in /proc, reads its contents, and prints it to stdout
+- Updated execute_command() to handle regular programs through fork() and exec() while keeping /proc commands in the shell process.
+- Learned how to read virtual filesystem files and integrate new command types into the shell loop.
+
+Work Log – Sep 30, 2025
+
+Commit: Exit bug fix
+
+- Fixed an issue where the exit command did not handle invalid arguments or memory cleanup correctly, it did not prompt the user again for another input.
+- Implemented a integer flag to let the program no whether it should prompt the user again for another input after invalid arguments were given.
+- Updated exit function to properly parse integer arguments, free allocated memory, and terminate child processes.
+- Learned the importance of testing commands thoroughly and handling edge cases to prevent memory leaks.
+
+Commit: Testing of Section 2
+- Ran test cases for /proc commands implemented in Section 2 of the shell.
+- Checked the outputs for /proc/cpuinfo, /proc/loadavg, /proc/mounts.
+- Learned about the virtual /proc filesystem.
+
+
+Commit: Please note
+- Documented that commits on Sep 29 were pushed in batches due to reverting previous commits caused by debugging and environment issues.
+- Documented that I still had the process of consistent incremental commits after resolving environment problems.
+- Learned the significance of maintaining a clear commit history for clarity.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
